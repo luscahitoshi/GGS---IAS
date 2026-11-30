@@ -1,0 +1,84 @@
+Aplicação web progressiva (PWA), acessível e offline-first voltada a pessoas que menstruam para acompanhamento do ciclo menstrual, monitoramento preventivo de troca de insumos, diário de sintomas com triagem clínica, desmistificação educativa e localização gratuita de absorventes na rede pública do Rio de Janeiro.
+
+Decisões de Produto e Revisão
+Como o questionário inicial foi pulado, adotamos os padrões recomendados abaixo mantendo total alinhamento com todas as diretrizes funcionais e inclusivas solicitadas. Caso deseje ajustar o nome, o fluxo inicial ou a exibição dos pontos, basta solicitar a revisão antes de aprovar.
+Identidade da Aplicação (Padrão Recomendado): Nome Ciclos Livres, com comunicação acolhedora, direta, 100% em português inclusivo utilizando sempre "pessoas que menstruam", sem termos estigmatizantes e destacando a gratuidade absoluta como ferramenta de política pública.
+Privacidade no Primeiro Acesso (Padrão Recomendado): Entrada imediata e anônima diretamente no aplicativo sem cadastro obrigatório, oferecendo um modal/painel discreto de perfil simplificado opcional (apelido anônimo, idade, identidade de gênero e escola opcional) para proteção de menores de idade.
+Visualização de Pontos de Distribuição (Padrão Recomendado): Lista filtrável por tipo (UBS, Escola Pública, Centro de Referência) e bairro, integrada a um mapa esquemático vetorial interativo leve (SVG) com seleção sincronizada e botão para abrir rota externa.
+1. Visão Geral e Conceito Central
+O que faz: Reúne cinco módulos essenciais para pessoas que menstruam — Início/Calendário, Higiene & Alerta, Sintomas, Onde Retirar e Mitos vs. Verdades — além de uma Área Administrativa discreta para gestão de pontos de distribuição, escolas parceiras e cartões educativos.
+Público-alvo: Pessoas que menstruam (mulheres cisgênero, homens trans e pessoas não binárias), especialmente estudantes e jovens em situação de vulnerabilidade menstrual ou com pouco acesso a orientação em saúde reprodutiva.
+Valor Principal: Reduz ansiedade e absenteísmo escolar através da previsão cronológica do ciclo, previne infecções e Síndrome do Choque Tóxico (SCT) com alertas preventivos, orienta busca precoce por UBS em casos de dor incapacitante e conecta gratuitamente pessoas aos pontos públicos de retirada de insumos mesmo sem internet.
+2. Experiência do Usuário e Design Visual
+Fluxos Principais
+Acesso Imediato e Perfil Anônimo: Ao abrir o PWA, a pessoa usuária acessa imediatamente o painel principal com dados locais de demonstração editáveis e indicador discreto de conectividade (Online ou Modo Offline - Dados salvos localmente), além de botão discreto de instalação do PWA e acesso ao perfil anônimo opcional.
+Calendário Menstrual e Letramento Cronológico: Registro da data de início da última menstruação e duração média do ciclo (padrão de 28 dias, editável). O sistema calcula e destaca visualmente no calendário os dias menstruais, a previsão do próximo ciclo com contagem regressiva em dias e uma linha do tempo educativa cronológica das 4 fases (Fase Menstrual, Fase Folicular, Fase Ovulatória e Fase Lútea) explicando as transformações do corpo em linguagem simples.
+Higiene e Temporizador de Troca: Guia claro sobre frequência de troca e higiene íntima. A pessoa usuária seleciona o tipo de insumo (absorvente descartável, reutilizável, coletor menstrual, etc.), ajusta o horário se desejar e aciona "Coloquei um absorvente agora". Um botão de teste "+7 horas" permite simular o avanço do relógio. Ao atingir ou ultrapassar 6 horas (janela preventiva de 6–8 horas), surge um banner de alerta preventivo em destaque explicando riscos bacterianos e SCT, com ação rápida "Registrar Troca Agora".
+Diário de Sintomas e Triagem Clínica: Formulário por data para registrar intensidade do fluxo (Leve, Moderado, Intenso), nível de dor (Sem dor, Leve, Moderada, Intensa, Incapacitante) e sintomas associados/observações. Ao selecionar Incapacitante, um card acolhedor surge automaticamente recomendando avaliação em uma Unidade Básica de Saúde (UBS) para investigação precoce de condições como endometriose, com botão direto que navega para a aba Onde Retirar já filtrada para UBSs. O histórico cronológico fica salvo para consulta em atendimentos médicos.
+Onde Retirar (Rio de Janeiro): Filtro por bairro/busca textual e categoria (UBS, Escola Pública, Centro de Referência), exibindo 6 pontos iniciais realistas no Rio de Janeiro (Clínicas da Família, CMS e Escolas Estaduais), acompanhados de mapa esquemático vetorial leve (SVG interativo), endereço completo, horário, status de estoque (Disponível, Estoque Baixo, Indisponível), documentos orientativos (Cartão do SUS / documento com foto) e link para rota externa.
+Mitos vs. Verdades: Cartões interativos acessíveis (com suporte a teclado e leitores de tela) para desconstruir tabus populares ("Não pode lavar o cabelo menstruada", "Não pode comer alimentos ácidos ou gelados", "Cólica incapacitante é normal", "Apenas mulheres cis menstruam", entre outros), revelando a explicação científica inclusiva ao toque.
+Área Administrativa: Acessada por link discreto no rodapé/menu com login demonstrativo pré-preenchido. Exibe resumo quantitativo (pontos ativos, escolas cadastradas, pontos com estoque disponível, conteúdos publicados) e abas de CRUD completo para Pontos de Distribuição & Insumos, Escolas Parceiras e Conteúdos Educativos, refletindo instantaneamente nas telas da pessoa usuária.
+Identidade Visual, Tipografia e Ergonomia
+Direção Estética: Editorial de saúde pública acolhedora e humana, leve (sem fotos pesadas, baseada em ícones vetoriais Lucide e ilustrações/mapas SVG leves), com alto contraste WCAG AA e navegação otimizada para a zona do polegar no celular.
+Paleta de Cores (60-30-10):
+Canvas neutro dominante (60%): #FAF8F9 (fundo claro suave e acolhedor) e superfícies brancas #FFFFFF com bordas finas (#E8DFE3).
+Superfícies estruturais e tipografia (30%): Texto principal #23191E e texto secundário #5C4B53.
+Acentos intencionais (10%): Primária terracota/vinho suave #9E2A47 para ações e ciclo; secundária verde-sálvia #2E6F65 para saúde, gratuidade e estoque disponível; alerta preventivo em âmbar/vermelho #D9534F / #B45309 sempre pareado com ícone e rótulo textual explícito.
+Tipografia: Fraunces (display acolhedor para títulos de seção e números de contagem) combinada com Plus Jakarta Sans (leitura limpa, alta legibilidade em telas pequenas, com tabular-nums para contagens, horários e tabelas).
+Layout Responsivo e Navegação:
+Mobile (375px–767px): Cabeçalho compacto no topo com marca, indicador discreto de rede/instalação e acesso rápido ao perfil; barra inferior fixa respeitando o limite ergonômico de altura (≤ 15% da altura da tela) com as 5 abas principais e alvos de toque ≥ 44×44px.
+Desktop (≥ 768px / 1440px): Layout amplo (max-w-6xl) com barra superior limpa em 3 zonas (marca, 5 links de navegação em linha única e ação principal de perfil/instalação) e grades de 2 a 3 colunas para aproveitamento pleno de tela.
+Disciplina de Interface: Metadados sem pílulas decorativas (texto limpo com separadores ·), sem bordas laterais grossas, sem indicadores falsos de telemetria e com feedback imediato (≤ 200ms).
+3. Decisões Técnicas e Trade-Offs
+Persistência Local Reativa Offline-First (localStorage + Estado React):
+Abordagem escolhida: Store centralizado com hook reativo sincronizado com localStorage e dados iniciais completos (seed data), sem dependência de backend ou cadastro obrigatório.
+Por quê: Garante privacidade absoluta para pessoas menores de idade (RNF02), resposta instantânea e funcionamento completo sem internet (RF06/RNF01), além de sincronia imediata entre o Painel Admin e as abas da pessoa usuária.
+Alternativas descartadas: Banco remoto com login obrigatório violaria o modo anônimo imediato e quebraria o uso offline contínuo em áreas com baixa conectividade.
+PWA Instalável via vite-plugin-pwa:
+Abordagem escolhida: Configuração com vite-plugin-pwa, Workbox precaching de todos os ativos estáticos (JS, CSS, fontes, SVG, PNG), ícones dedicados any (192×192, 512×512), maskable com margem segura (512×512), apple-touch-icon PNG (180×180), botão explícito de instalação no aplicativo (beforeinstallprompt + guia iOS Safari) e detecção online/offline em tempo real.
+Por quê: Assegura instalabilidade real em Android, Desktop e iOS e carregamento confiável offline com baixíssimo consumo de dados.
+Mapa Esquemático Vetorial Leve + Link de Rota Externa:
+Abordagem escolhida: Mapa vetorial SVG interativo do Rio de Janeiro representando as regiões/bairros dos pontos cadastrados sincronizado com a lista de unidades, aliado a link de rota externa (Google Maps / OpenStreetMap) sob demanda.
+Por quê: Evita download pesado de tiles de mapa e dependência de chaves externas em modo offline, mantendo o consumo de dados mínimo.
+4. Arquitetura Técnica e Estratégia de Dados
+Diagrama de Arquitetura e Fluxo de Estado
+Text
+┌──────────────────────────────────────────────────────────────────────┐
+│                   PWA Shell & Conectividade (VitePWA)                │
+│  Service Worker (Workbox Offline Cache) · Manifest · PWAInstallBtn   │
+└───────────────────────────────┬──────────────────────────────────────┘
+                                │
+┌───────────────────────────────▼──────────────────────────────────────┐
+│                Estado Reativo Persistido (localStorage)              │
+│  PessoaUsuaria · CicloMenstrual · RegistroUsoInsumo ·                │
+│  RegistroSintomas · PontoDistribuicao · Escola · ConteudoEducativo   │
+└──────┬──────────────┬──────────────┬──────────────┬───────────┬──────┘
+       │              │              │              │           │
+┌──────▼──────┐ ┌─────▼──────┐ ┌─────▼──────┐ ┌─────▼─────┐ ┌───▼──────┐
+│ Calendário  │ │ Higiene &  │ │  Sintomas  │ │   Onde    │ │ Mitos vs │
+│ & Fases     │ │ Temporiz.  │ │ & Triagem  │ │  Retirar  │ │ Verdades │
+│             │ │  (+6-8h)   │ │(Incapacit.)│ │(Mapa SVG) │ │ (Cards)  │
+└─────────────┘ └────────────┘ └─────┬──────┘ └─────▲─────┘ └──────────┘
+                                     │              │
+                        Redireciona para UBS        │ Reflete em tempo
+                        mais próxima (RN03)         │ real (RF07)
+                                                    │
+                                     ┌──────────────┴──────────────────┐
+                                     │   Painel Administrativo (CRUD)  │
+                                     │  Pontos · Escolas · Educativos  │
+                                     └─────────────────────────────────┘
+Entidades e Modelo de Dados
+PessoaUsuaria: { id, apelidoAnonimo, idade, identidadeGenero, escolaId }
+CicloMenstrual: { id, pessoaId, dataInicio, duracaoMedia, proximaPrevisao }
+RegistroUsoInsumo: { id, tipoInsumo, horaColocacao, horaTroca, alertaEmitido }
+RegistroSintomas: { id, pessoaId, data, intensidadeFluxo, nivelDor, observacoes }
+PontoDistribuicao: { id, nomeLocal, tipo, bairro, endereco, horario, estoqueDisponivel, insumosOfertados }
+Escola: { id, nomeEscola, bairro, redeEnsino }
+ConteudoEducativo: { id, perguntaMito, classificacao, explicacaoVerdade, categoria }
+Mapeamento Interativo de Componentes e Estados
+Módulo Calendário: Formulário de edição da última data e duração do ciclo recalcula imediatamente proximaPrevisao, dias menstruais ativos, contagem regressiva e posição cronológica nas 4 fases educativas.
+Módulo Higiene & Alerta: Cronômetro em tempo real calcula horas/minutos decorridos desde horaColocacao (com suporte a ajuste manual e botão de simulação +7 horas). Ao cruzar 6h sem horaTroca, marca alertaEmitido = true e exibe o banner de alerta SCT com ação de troca imediata que encerra o registro atual e inicia ou limpa o ciclo de uso.
+Módulo Sintomas & Triagem: Submissão adiciona RegistroSintomas em ordem cronológica reversa. Seleção de nivelDor === "Incapacitante" dispara renderização imediata do card de encaminhamento acolhedor à UBS com ação que muda a aba ativa para Onde Retirar com filtro "UBS" aplicado.
+Módulo Onde Retirar: Busca textual e filtros por tipo/bairro filtram PontoDistribuicao em tempo real; clicar em um item na lista ou no marcador correspondente do mapa SVG destaca a unidade com endereço, estoque, documentos necessários e rota externa.
+Módulo Mitos vs. Verdades: Cartões expansíveis/giratórios acessíveis (aria-expanded) filtráveis por categoria com alternância imediata da resposta científica.
+Módulo Administrativo: Acesso via login simulado pré-preenchido; operações de criar, editar e excluir atualizam o store compartilhado e localStorage, atualizando instantaneamente os contadores do dashboard e as telas públicas.
